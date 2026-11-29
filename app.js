@@ -173,6 +173,16 @@
     if (!cur) return;
     cur.player.seek(0); cur._dirty = true; cur.pageIdx = -1; renderAt(0, true);
   }
+  var pdfBusy = false;
+  function exportPdf() {
+    var c = cur, btn = $('btnPdf');
+    if (!c || pdfBusy || !window.PdfExport || !$('loading').classList.contains('hide')) return;
+    var old = '⬇ PDF';
+    pdfBusy = true; btn.disabled = true; btn.textContent = 'Gerando…';
+    PdfExport.run(c, S, function (i, n) { btn.textContent = 'Gerando ' + i + '/' + n; }, { app: 'Violão Acordes' })
+      .catch(function (e) { console.error(e); alert('Não foi possível gerar o PDF neste aparelho.'); })
+      .then(function () { pdfBusy = false; btn.disabled = false; btn.textContent = old; });
+  }
   function reopen() {
     if (!cur) return;
     var n = cur.h.n, was = cur.player.playing, sec = cur.player.now();
@@ -207,6 +217,7 @@
     $('pLevel').onchange = function () { S.level = this.value; save(); applyInst(); if (cur) reopen(); };
     $('rngSpeed').oninput = function () { S.speed = +this.value; $('outSpeed').textContent = this.value + '%'; save(); };
 
+    $('btnPdf').onclick = exportPdf;
     $('bPlay').onclick = togglePlay;
     $('bRestart').onclick = restart;
     $('bPrev').onclick = function () { seekPass(-1); };

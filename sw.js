@@ -1,9 +1,9 @@
 /* Service worker — cache offline do aplicativo.
  * Ao publicar uma nova versão, mude VERSION para forçar atualização. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = 'violao-acordes-' + VERSION;
 const FILES = [
-  './', 'index.html', 'app.css', 'app.js', 'chords.js', 'audio.js', 'sheet.js', 'guitar.js',
+  './', 'index.html', 'app.css', 'app.js', 'chords.js', 'audio.js', 'sheet.js', 'guitar.js', 'pdf.js',
   'hinos.json', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'
 ];

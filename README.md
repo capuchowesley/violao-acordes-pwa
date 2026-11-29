@@ -10,6 +10,9 @@ PWA estático: publique a pasta no GitHub Pages (ou qualquer hospedagem) e insta
 - **Acompanhamento**: Batida ou Dedilhado, cada um em 3 versões: **Simples** (fácil), **Completa** (difícil) e **Misto**
   (o Misto alterna compasso a compasso a versão fácil e a difícil; o último compasso é um acorde final).
 
+## Baixar PDF
+Botão **⬇ PDF** na barra de cima da área de execução: gera um PDF A4 paisagem do hino como está sendo executado (tom, batida/dedilhado e versão atuais), com as páginas de letra e diagramas de acordes, mais uma página de **letra completa** (todas as estrofes e o coro). Todas as páginas levam a marca d'água **Wesley Capucho**: pequena no rodapé e várias marcas diagonais quase transparentes ao longo da página. Funciona offline, sem bibliotecas externas.
+
 ## Batidas e dedilhados
 **Batida** (↓ palhetada para baixo, ↑ para cima). Cada troca de acorde começa sempre com ↓.
 
@@ -47,5 +50,5 @@ confortável (ou mantém o original com capotraste) e usa baixo invertido (C/E) 
 
 ## Arquivos
 index.html · app.css · app.js · chords.js (acordes/batidas/dedilhados) · audio.js (violão, violino, flauta, player)
-· sheet.js (letra + diagramas) · guitar.js (violão animado) · hinos.json · sw.js · manifest.webmanifest
+· sheet.js (letra + diagramas) · guitar.js (violão animado) · pdf.js (exportação em PDF com marca d'água; para trocar o nome, altere `MARK` no início) · hinos.json · sw.js · manifest.webmanifest
 Ao publicar nova versão, altere `VERSION` em `sw.js`.
