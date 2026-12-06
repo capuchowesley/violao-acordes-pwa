@@ -162,11 +162,11 @@
     var M = C.marca; if (!M || M.ativo === false || !st.logo || !st.logo.complete || !st.logo.naturalWidth) return;
     var ih = Math.round(H * (M.altura || 0.136) * (M.tamanho || 1)), iw = Math.round(ih * st.logo.naturalWidth / st.logo.naturalHeight);
     var x = Math.round(W * (M.x == null ? 0.606 : M.x)), y = Math.round(H * (M.y == null ? 0.031 : M.y));
-    c.save(); c.globalAlpha = M.opacidade == null ? 1 : M.opacidade;
-    if (st.view === 'guitar' || st.outro) {       // fundo escuro: placa creme atrás do logo
-      var pd = Math.round(H * 0.008); rr(c, x - pd, y - pd, iw + pd * 2, ih + pd * 2, pd * 2); c.fillStyle = 'rgba(247,238,214,.93)'; c.fill();
-    }
-    c.drawImage(st.logo, x, y, iw, ih); c.restore();
+    // partitura (fundo bege) = logo preto · violão e tela final (fundo escuro) = logo branco
+    var onde = M.mostrarNa || ['partitura', 'violao', 'final'], tela = st.outro ? 'final' : (st.view === 'guitar' ? 'violao' : 'partitura');
+    if (onde.indexOf(tela) < 0) return;
+    var im = tela === 'partitura' ? st.logo : (st.logoDark && st.logoDark.complete && st.logoDark.naturalWidth ? st.logoDark : null); if (!im) return;
+    c.save(); c.globalAlpha = M.opacidade == null ? 1 : M.opacidade; c.drawImage(im, x, y, iw, ih); c.restore();
   }
 
   function drawOutro(c, W, H, t) {
@@ -256,7 +256,7 @@
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var views = S.vmode === 'sheet' ? ['sheet'] : S.vmode === 'guitar' ? ['guitar'] : ['sheet', 'guitar'];
     st = { cur: cur, S: S, cv: cv, ctx: cv.getContext('2d'), view: views[0], passT0: performance.now(), t0: performance.now(), last: 0, gap: 1000 / fps - 3, edit: S.vedit !== false, done: false, outro: 0 };
-    if (C.marca && C.marca.ativo !== false) { st.logo = new Image(); st.logo.src = C.marca.arquivo || 'marca.png'; }
+    if (C.marca && C.marca.ativo !== false) { st.logo = new Image(); st.logo.src = C.marca.arquivo || 'marca.png'; st.logoDark = new Image(); st.logoDark.src = C.marca.arquivoEscuro || 'marca-escura.png'; }
     var dest = actx.createMediaStreamDestination(); (synth.limiter || synth.master).connect(dest);
     var stream = cv.captureStream(fps); dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
     var mime = pickMime(), chunks = [], rec;
