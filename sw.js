@@ -1,15 +1,15 @@
 /* Service worker — cache offline do aplicativo.
  * Ao publicar uma nova versão, mude VERSION para forçar atualização. */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'violao-acordes-' + VERSION;
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'chords.js', 'audio.js', 'sheet.js', 'guitar.js', 'pdf.js',
-  'hinos.json', 'manifest.webmanifest',
+  'hinos.json', 'manifest.webmanifest', 'video.js', 'edicao-config.js', 'marca.png', 'montserrat-700.woff2',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES).then(() => c.add('audio/venda.mp3').catch(() => {}))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(

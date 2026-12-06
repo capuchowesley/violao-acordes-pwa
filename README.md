@@ -13,6 +13,9 @@ PWA estático: publique a pasta no GitHub Pages (ou qualquer hospedagem) e insta
 ## Baixar PDF
 Botão **⬇ PDF** na barra de cima da área de execução: gera um PDF A4 paisagem do hino como está sendo executado (tom, batida/dedilhado e versão atuais), com as páginas de letra e diagramas de acordes, mais uma página de **letra completa** (todas as estrofes e o coro). Todas as páginas levam a marca d'água **Wesley Capucho**: pequena no rodapé e várias marcas diagonais quase transparentes ao longo da página. Funciona offline, sem bibliotecas externas.
 
+## Baixar vídeo editado (botão 🎬 Vídeo)
+Na área de execução, toque em **🎬 Vídeo**: o app toca o hino e grava sozinho, com o som do violão e da melodia, um arquivo **MP4/WebM** que baixa no final. A edição é contínua: **título animado** (Hino 194 / Fingerstyle CCB / por Wesley Capucho), **CTAs** em ciclo (inscrição, like, compartilhar, pedir hino), **marca d'água** (logo) e, no fim, a **tela de venda com a sua voz** (`audio/venda.mp3`). Em ⚙ Configurações (Vídeo) escolha: *partitura e depois só o violão* (padrão), só a partitura ou só o violão; e ligue/desligue a edição. Textos, tempos, cores e posições: `edicao-config.js`. Mantenha a tela aberta durante a gravação.
+
 ## Batidas e dedilhados
 **Batida** (↓ palhetada para baixo, ↑ para cima). Cada troca de acorde começa sempre com ↓.
 

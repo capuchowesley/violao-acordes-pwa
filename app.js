@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var DEF = { voice: 'nylon', inst: 'violino', style: 'batida', level: 'facil', tone: 'facil', verse: 'all', melVol: 100, melVer: 2, reverb: 50, speed: 100, last: 0 };
+  var DEF = { voice: 'nylon', inst: 'violino', style: 'batida', level: 'facil', tone: 'facil', verse: 'all', melVol: 100, melVer: 2, reverb: 50, speed: 100, last: 0, vmode: 'both', vedit: true };
   var INST_LABEL = { violino: 'Violino', flauta: 'Flauta', violao: 'Violão' };
   var S = {};
   var DATA = null, hymns = [];
@@ -183,6 +183,21 @@
       .catch(function (e) { console.error(e); alert('Não foi possível gerar o PDF neste aparelho.'); })
       .then(function () { pdfBusy = false; btn.disabled = false; btn.textContent = old; });
   }
+  var vidBusy = false;
+  function exportVideo() {
+    var c = cur, btn = $('btnVideo');
+    if (!c || vidBusy || !window.VideoExport || !$('loading').classList.contains('hide')) return;
+    var old = '🎬 Vídeo';
+    vidBusy = true; btn.disabled = true; btn.textContent = 'Gravando…';
+    try { c.player.pause(); } catch (e) { }
+    var hooks = {
+      restart: function () { restart(); },
+      play: function () { c.player.start(0); $('bPlay').textContent = '⏸'; }
+    };
+    VideoExport.run(c, S, hooks)
+      .catch(function (e) { console.error(e); alert((e && e.message) || 'Não foi possível gravar o vídeo neste aparelho.'); })
+      .then(function () { vidBusy = false; btn.disabled = false; btn.textContent = old; $('bPlay').textContent = '▶'; });
+  }
   function reopen() {
     if (!cur) return;
     var n = cur.h.n, was = cur.player.playing, sec = cur.player.now();
@@ -218,6 +233,9 @@
     $('rngSpeed').oninput = function () { S.speed = +this.value; $('outSpeed').textContent = this.value + '%'; save(); };
 
     $('btnPdf').onclick = exportPdf;
+    $('btnVideo').onclick = exportVideo;
+    $('selVMode').onchange = function () { S.vmode = this.value; save(); };
+    $('chkVEdit').onchange = function () { S.vedit = this.checked; save(); };
     $('bPlay').onclick = togglePlay;
     $('bRestart').onclick = restart;
     $('bPrev').onclick = function () { seekPass(-1); };
@@ -253,7 +271,7 @@
 
   function initSettingsUi() {
     applyVoice(); applyInst();
-    $('selTone').value = S.tone; $('selVerse').value = S.verse;
+    $('selTone').value = S.tone; $('selVerse').value = S.verse; $('selVMode').value = S.vmode; $('chkVEdit').checked = S.vedit !== false;
     $('rngRev').value = S.reverb; $('outRev').textContent = S.reverb + '%';
     $('rngMel').value = S.melVol; $('pMel').value = S.melVol; $('outMel').textContent = S.melVol + '%';
     $('rngSpeed').value = S.speed; $('outSpeed').textContent = S.speed + '%';
