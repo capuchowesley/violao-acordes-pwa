@@ -25,7 +25,9 @@ window.EDICAO_CFG = {
   // --- Marca d'água (logo) em todo o vídeo ---
   marca: {
     ativo: true,
-    arquivo: 'marca.png',
+    arquivo: 'marca.png',            // logo preto — usado na partitura (fundo bege)
+    arquivoEscuro: 'marca-escura.png', // logo branco — usado no violão e na tela final (fundo escuro)
+    mostrarNa: ['partitura', 'violao', 'final'],  // onde aparece
     x: 0.585, y: 0.03,              // posição (fração da largura/altura do vídeo) — igual ao quadro de referência
     altura: 0.12,                   // altura do logo (fração da altura do vídeo)
     tamanho: 1,                      // multiplicador: 0.8 menor, 1.3 maior
