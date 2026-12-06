@@ -1,1 +1,1 @@
-
+venda.mp3 = áudio de venda com a sua voz, tocado no final do vídeo. Para trocar, substitua o arquivo (mesmo nome).
